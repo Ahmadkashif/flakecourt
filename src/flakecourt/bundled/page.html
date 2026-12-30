@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flakecourt: is this test failure real?</title>
+<style>
+:root{--ink:#14213d;--soft:#53607a;--line:#d5dbe6;--flaky:#2a9d8f;--und:#f0a202;--break:#c8102e;--bg:#eef2f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:auto;padding:36px 20px 60px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,5.4vw,56px);margin:0 0 12px;max-width:24ch}h2{font-size:clamp(24px,3.2vw,32px);margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}.soft{color:var(--soft);font-size:15px}
+section{background:#fff;border-radius:6px;padding:26px;margin-top:22px;border-top:5px solid var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:18px}
+.pair h3{margin:0;font-size:18px}.pair strong{display:block;font:700 clamp(40px,7vw,68px)/1 Georgia,serif;margin:4px 0 10px}
+.pair svg{width:100%;height:auto;display:block}.pair rect{fill:#d3dbe8}.pair .hit{fill:var(--break)}
+.bench{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;margin-top:14px}
+label{display:block;font-weight:600;margin-bottom:14px}input{width:100%;accent-color:var(--ink);height:28px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}button{font:600 16px system-ui;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{background:var(--bg)}button:focus-visible,input:focus-visible{outline:3px solid #3a86ff;outline-offset:2px}
+.seq{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 0;min-height:30px}.seq i{width:30px;height:30px;border-radius:4px;color:#fff;font:700 15px/30px system-ui;text-align:center;background:var(--break)}.seq i.ok{background:var(--flaky)}
+.out{border:3px solid;border-radius:6px;padding:16px 18px;min-height:172px}.out b{font:700 34px/1.1 Georgia,serif;display:block;margin-bottom:6px}
+.out.FLAKY{color:#17695f}.out.UNDECIDED{color:#8a5a00}.out.BREAK{color:var(--break)}.out p{color:var(--ink);margin:0}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:bottom}td{font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;margin-top:16px}
+ol{list-style:none;margin:18px 0 0;padding:0}li{display:grid;grid-template-columns:210px 1fr 270px;gap:18px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.who b{display:block;overflow-wrap:anywhere}.who span{font-size:14px;color:var(--soft)}li p{margin:0;display:flex;gap:12px;font-size:14px;flex-wrap:wrap}
+.strip{width:100%;height:30px;background:#f3f5f9;border-radius:3px}rect.FLAKY{fill:var(--flaky)}rect.UNDECIDED{fill:var(--und)}rect.BREAK{fill:var(--break)}
+.k::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.k.FLAKY::before{background:var(--flaky)}.k.UNDECIDED::before{background:var(--und)}.k.BREAK::before{background:var(--break)}
+a{color:inherit}
+@media(max-width:760px){.pair,.bench{grid-template-columns:1fr}li{grid-template-columns:1fr;gap:6px}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}tr th,td{display:flex;justify-content:space-between;gap:14px;border:0;padding:3px 0}td::before{content:attr(data-l)}section{padding:20px 16px}main{padding:24px 12px 40px}}
+</style></head><body><main>
+<h1>The test failed three times. Is the code really broken?</h1>
+<p>A flaky test fails at random. People rerun it, and if it keeps failing they believe it. How far you can trust that depends on one thing: whether the reruns used the same test order.</p>
+
+<section><h2>Same order misleads. Shuffled order does not.</h2>
+<p>Every failure here came from a test known to be flaky, on unchanged code. The red squares are the ones that failed three times in a row, so they look like a real break.</p>
+<div class="pair"><div><h3>Reruns in the same order</h3><strong>{{SAME}}</strong>{{DOTS_SAME}}</div><div><h3>Reruns in a shuffled order</h3><strong>{{MIXED}}</strong>{{DOTS_MIXED}}</div></div>
+<p class="soft" style="margin-top:14px">Each square is 1 in 1,000 failures. Drawn from failure rates recorded over {{RUNS}} real runs of {{TESTS}} flaky tests in {{PROJECTS}} open-source projects (IDoFT).</p></section>
+
+<section><h2>Try a case</h2><p>Set how often the test failed before, then rerun it.</p>
+<div class="bench"><div><label>Past record: <span id="rec"></span><input id="h" type="range" min="0" max="30" value="2"></label>
+<div class="btns"><button id="f">Rerun fails</button><button id="k">Rerun passes</button><button id="r">Start again</button></div><div class="seq" id="s" aria-hidden="true"></div></div>
+<div class="out" id="o" aria-live="polite"></div></div>
+<p class="soft" style="margin-top:14px">The number is the chance that a test this flaky fails so many times in a row. Below {{ALPHA}}, the failure is called a break. Reruns are assumed to use shuffled orders. Failures are allowed to clump (correlation {{RHO}} before there is evidence).</p></section>
+
+<section><h2>The rule against known flaky tests</h2>
+<div class="tw"><table><thead><tr><th>Failures</th>{{HEADS}}</tr></thead><tbody>{{TABLE}}</tbody></table></div>
+<p class="soft" style="margin-top:12px">The simple rule says "it failed every time, so it is broken". The first three columns are wrong calls on flaky tests, so lower is better. The last one assumes the broken test fails every time. If every rerun used the same order, flakecourt makes no call and asks for a shuffled one.</p></section>
+
+<section><h2>Real build history, judged</h2>
+<p>{{NTESTS}} okhttp test classes, {{NRUNS}} runs on its public build server, oldest on the left. Of {{STREAKS}} losing streaks, {{NFLAKY}} were flaky, {{NUND}} undecided and {{NBREAK}} a break.</p>
+<ol>{{ROWS}}</ol>
+<p class="soft" style="margin-top:14px">Nobody labelled these streaks, so this shows what the tool says, not how often it is right. SpdyConnectionTest has a test on the published flaky list, so some of its 10 "breaks" are probably wrong calls: its failures came in bad patches that the rule does not expect. "Flaky" here means the class passed and failed on the same commit, which can also come from different machines or Java versions. Data: RTPTorrent, CC BY 4.0.</p></section>
+
+<section><h2>Why is it flaky? A weak hint</h2>
+<p>flakecourt also guesses the cause from the test's source: unordered data, shared state or timing. On {{HELD}} labelled tests from projects it had not seen, it scored {{OURS}} averaged over the three causes. A simple keyword rule scored {{KEY}}, and always naming the most common cause scores {{COMMON}}. Use it to decide where to look first, not as an answer.</p></section>
+</main><script>
+(()=>{const A={{ALPHA}},R={{RHO}},$=i=>document.getElementById(i),h=$('h');let q=['F'];
+const P=(m,f)=>{const p=(f+.5)/31,s=(1-R)/R;let x=1;for(let i=0;i<m;i++)x*=(p*s+i)/(s+i);return x};
+const draw=()=>{const f=+h.value,m=q.length,p=P(m,f);$('rec').textContent=f+' of 30 runs failed';
+$('s').innerHTML=q.map(c=>c=='F'?'<i>F</i>':'<i class="ok">P</i>').join('');
+let v,t;if(q.includes('P')){v='FLAKY';t='It passed and failed on the same code. Something random is going on.'}
+else if(m>1&&p<A){v='BREAK';t=m+' failures in a row. A test this flaky does that with probability '+p.toPrecision(2)+'.'}
+else{v='UNDECIDED';let n=m+1;while(n<=20&&P(n,f)>=A)n++;t='A test this flaky does this with probability '+p.toPrecision(2)+'. '+(n>20?'It fails so often that reruns cannot settle it. Read the failure.':'Rerun it: '+(n-m)+' more failure'+(n-m>1?'s':'')+' would mean a break.')}
+$('o').className='out '+v;$('o').innerHTML='<b>'+v[0]+v.slice(1).toLowerCase()+'</b><p>'+t+'</p>';$('f').disabled=$('k').disabled=v!='UNDECIDED'||m>19};
+h.oninput=draw;$('f').onclick=()=>{q.push('F');draw()};$('k').onclick=()=>{q.push('P');draw()};$('r').onclick=()=>{q=['F'];draw()};draw()})()
+</script></body></html>
