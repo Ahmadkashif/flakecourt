@@ -1,0 +1,171 @@
+{
+ "reruns": {
+  "tests": 101,
+  "projects": 19,
+  "recorded_runs": 404003,
+  "history_runs": 30,
+  "rows": [
+   {
+    "order": "same",
+    "failures": 1,
+    "all_fail_rule": 1.0,
+    "all_fail_rule_by_project": 1.0,
+    "flakecourt": 0.0,
+    "flakecourt_by_project": 0.0
+   },
+   {
+    "order": "same",
+    "failures": 2,
+    "all_fail_rule": 0.1085,
+    "all_fail_rule_by_project": 0.164,
+    "flakecourt": 0.0,
+    "flakecourt_by_project": 0.0
+   },
+   {
+    "order": "same",
+    "failures": 3,
+    "all_fail_rule": 0.0779,
+    "all_fail_rule_by_project": 0.126,
+    "flakecourt": 0.0,
+    "flakecourt_by_project": 0.0
+   },
+   {
+    "order": "same",
+    "failures": 5,
+    "all_fail_rule": 0.0727,
+    "all_fail_rule_by_project": 0.1135,
+    "flakecourt": 0.0,
+    "flakecourt_by_project": 0.0
+   },
+   {
+    "order": "shuffled",
+    "failures": 1,
+    "all_fail_rule": 1.0,
+    "all_fail_rule_by_project": 1.0,
+    "flakecourt": 0.0,
+    "flakecourt_by_project": 0.0
+   },
+   {
+    "order": "shuffled",
+    "failures": 2,
+    "all_fail_rule": 0.0135,
+    "all_fail_rule_by_project": 0.0229,
+    "flakecourt": 0.0035,
+    "flakecourt_by_project": 0.0023
+   },
+   {
+    "order": "shuffled",
+    "failures": 3,
+    "all_fail_rule": 0.001,
+    "all_fail_rule_by_project": 0.0028,
+    "flakecourt": 0.0002,
+    "flakecourt_by_project": 0.0002
+   },
+   {
+    "order": "shuffled",
+    "failures": 5,
+    "all_fail_rule": 0.0,
+    "all_fail_rule_by_project": 0.0,
+    "flakecourt": 0.0,
+    "flakecourt_by_project": 0.0
+   }
+  ],
+  "real_break_called": {
+   "2": 0.7538,
+   "3": 0.9403,
+   "5": 0.9813
+  }
+ },
+ "causes": {
+  "train_tests": 684,
+  "held_out_tests": 475,
+  "held_out_mix": {
+   "order": 293,
+   "state": 122,
+   "timing": 60
+  },
+  "flakecourt": {
+   "accuracy": 0.564,
+   "balanced_accuracy": 0.5,
+   "recall": {
+    "order": 0.625,
+    "state": 0.525,
+    "timing": 0.35
+   },
+   "table": {
+    "order": {
+     "order": 183,
+     "state": 64,
+     "timing": 46
+    },
+    "state": {
+     "order": 41,
+     "state": 64,
+     "timing": 17
+    },
+    "timing": {
+     "order": 8,
+     "state": 31,
+     "timing": 21
+    }
+   }
+  },
+  "keyword_rule": {
+   "accuracy": 0.629,
+   "balanced_accuracy": 0.478,
+   "recall": {
+    "order": 0.87,
+    "state": 0.164,
+    "timing": 0.4
+   },
+   "table": {
+    "order": {
+     "order": 255,
+     "state": 21,
+     "timing": 17
+    },
+    "state": {
+     "order": 87,
+     "state": 20,
+     "timing": 15
+    },
+    "timing": {
+     "order": 35,
+     "state": 1,
+     "timing": 24
+    }
+   }
+  },
+  "always_most_common": {
+   "accuracy": 0.617,
+   "balanced_accuracy": 0.333,
+   "recall": {
+    "order": 1.0,
+    "state": 0.0,
+    "timing": 0.0
+   },
+   "table": {
+    "order": {
+     "order": 293,
+     "state": 0,
+     "timing": 0
+    },
+    "state": {
+     "order": 122,
+     "state": 0,
+     "timing": 0
+    },
+    "timing": {
+     "order": 60,
+     "state": 0,
+     "timing": 0
+    }
+   }
+  },
+  "when_70_percent_sure": {
+   "tests": 160,
+   "accuracy": 0.7,
+   "always_most_common": 0.625
+  }
+ }
+}
